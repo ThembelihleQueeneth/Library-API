@@ -3,5 +3,4 @@ export interface Author {
   name: string;
   bio?: string;
   birthYear?: number;
-  // other simple fields allowed
 }

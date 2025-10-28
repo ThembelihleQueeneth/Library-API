@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { ApiError } from "../utils/ApiError";
 
-// Validation middleware factory for authors and books
 export function validateAuthor(req: Request, res: Response, next: NextFunction) {
   const { name, birthYear } = req.body;
   if (!name || typeof name !== "string" || name.trim() === "") {

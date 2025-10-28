@@ -3,6 +3,6 @@ export interface Book {
   title: string;
   description?: string;
   year?: number;
-  authorId: number; // required relationship
+  authorId: number; 
   isbn?: string;
 }

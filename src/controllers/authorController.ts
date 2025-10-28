@@ -7,7 +7,6 @@ import { Author } from "../models/author";
 export function createAuthor(req: Request, res: Response, next: NextFunction) {
   try {
     const payload = req.body as Partial<Author>;
-    // duplicate check by name (simple)
     const existing = authors.find(a => a.name.toLowerCase() === (payload.name || "").toLowerCase());
     if (existing) {
       return next(new ApiError(409, "Author already exists"));
@@ -25,7 +24,6 @@ export function createAuthor(req: Request, res: Response, next: NextFunction) {
   }
 }
 
-// List all authors (with pagination & search)
 export function listAuthors(req: Request, res: Response, next: NextFunction) {
   try {
     let result = [...authors];
@@ -36,7 +34,6 @@ export function listAuthors(req: Request, res: Response, next: NextFunction) {
       result = result.filter(a => a.name.toLowerCase().includes(qStr) || (a.bio || "").toLowerCase().includes(qStr));
     }
 
-    // simple sort
     result.sort((a, b) => {
       const aVal = (a as any)[sort] ?? "";
       const bVal = (b as any)[sort] ?? "";
@@ -56,7 +53,6 @@ export function listAuthors(req: Request, res: Response, next: NextFunction) {
   }
 }
 
-// Get author by ID
 export function getAuthor(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
@@ -75,7 +71,6 @@ export function updateAuthor(req: Request, res: Response, next: NextFunction) {
     const author = authors.find(a => a.id === id);
     if (!author) return next(new ApiError(404, "Author not found"));
     const payload = req.body as Partial<Author>;
-    // avoid duplicate name with other authors
     if (payload.name) {
       const conflict = authors.find(a => a.id !== id && a.name.toLowerCase() === payload.name!.toLowerCase());
       if (conflict) return next(new ApiError(409, "Another author with this name already exists"));
@@ -95,8 +90,7 @@ export function deleteAuthor(req: Request, res: Response, next: NextFunction) {
     const id = Number(req.params.id);
     const idx = authors.findIndex(a => a.id === id);
     if (idx === -1) return next(new ApiError(404, "Author not found"));
-    // Optional: prevent deletion if author has books — for this project we'll allow deletion but also delete their books
-    // Remove books by this author
+   
     for (let i = books.length - 1; i >= 0; i--) {
       if (books[i].authorId === id) books.splice(i, 1);
     }

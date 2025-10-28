@@ -7,11 +7,9 @@ import { ApiError } from "../utils/ApiError";
 export function createBook(req: Request, res: Response, next: NextFunction) {
   try {
     const payload = req.body as Partial<Book>;
-    // ensure author exists
     const authorExists = authors.some(a => a.id === payload.authorId);
     if (!authorExists) return next(new ApiError(400, "Invalid authorId: author does not exist"));
 
-    // conflict: duplicate title for the same author (simple rule)
     const conflict = books.find(b => b.title.toLowerCase() === payload.title!.toLowerCase() && b.authorId === payload.authorId);
     if (conflict) return next(new ApiError(409, "Book already exists for this author"));
 
@@ -30,7 +28,6 @@ export function createBook(req: Request, res: Response, next: NextFunction) {
   }
 }
 
-// List books with filters, search, sort, pagination
 export function listBooks(req: Request, res: Response, next: NextFunction) {
   try {
     let result = [...books];
@@ -42,7 +39,6 @@ export function listBooks(req: Request, res: Response, next: NextFunction) {
       result = result.filter(b => b.title.toLowerCase().includes(qStr) || (b.description || "").toLowerCase().includes(qStr));
     }
     if (author) {
-      // author can be author id or name fragment
       const a = String(author);
       const byId = Number(a);
       if (!Number.isNaN(byId)) {
@@ -55,9 +51,7 @@ export function listBooks(req: Request, res: Response, next: NextFunction) {
     }
     if (year) result = result.filter(b => b.year === Number(year));
 
-    // attach optional author name to response? We'll return book objects as-is. Client can call /authors/:id if they need author details.
-
-    // sort
+    
     result.sort((a, b) => {
       const aVal = (a as any)[sort] ?? "";
       const bVal = (b as any)[sort] ?? "";
