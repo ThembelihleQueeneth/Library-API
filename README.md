@@ -4,13 +4,13 @@ A RESTful API for managing a library system with authors and books. Built with T
 
 ## Features
 
-- ✅ **CRUD Operations** for Authors and Books
-- ✅ **Request Validation** using Zod schemas
-- ✅ **Service Layer Architecture** for clean separation of concerns
-- ✅ **JSON File Persistence** - data persists between restarts
-- ✅ **Advanced Filtering** - search, sort, and paginate results
-- ✅ **Testing Infrastructure** with Jest and Supertest
-- ✅ **TypeScript** for type safety
+-  **CRUD Operations** for Authors and Books
+-  **Request Validation** using Zod schemas
+-  **Service Layer Architecture** for clean separation of concerns
+-  **JSON File Persistence** - data persists between restarts
+-  **Advanced Filtering** - search, sort, and paginate results
+-  **Testing Infrastructure** with Jest and Supertest
+-  **TypeScript** for type safety
 
 ## Getting Started
 
